@@ -1,108 +1,65 @@
-import { Component, OnInit, HostListener, OnDestroy } from '@angular/core';
-import { Subscription } from 'rxjs';
-import { TranslationService, Language } from '../../services/translation.service';
-import { IconService } from '../../services/icon.service';
+import { Component, HostListener } from '@angular/core';
+import { Language, TranslationService } from '../../services/translation.service';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss']
 })
-export class HeaderComponent implements OnInit, OnDestroy {
-  isDark = false;
-  isScrolled = false;
-  isHeaderVisible = true;
-  currentLanguage: Language = 'fr';
-  private languageSubscription?: Subscription;
-  
-  private lastScrollTop = 0;
-  private scrollThreshold = 5; // Seuil minimum pour détecter le scroll
-  private hideThreshold = 100; // Position à partir de laquelle le header peut se cacher
+export class HeaderComponent {
+  readonly links = [
+    { id: 'about', key: 'nav.about' },
+    { id: 'experience', key: 'nav.experience' },
+    { id: 'work', key: 'nav.work' },
+    { id: 'contact', key: 'nav.contact' }
+  ];
 
-  constructor(
-    private translationService: TranslationService,
-    private iconService: IconService
-  ) { }
+  scrolled = false;
+  progress = 0;
+  active = '';
+  spin = false;
+  dark = document.documentElement.classList.contains('dark');
 
-  ngOnInit(): void {
-    const savedDarkMode = localStorage.getItem('darkMode');
-    if (savedDarkMode === 'true') {
-      this.isDark = true;
-      document.body.classList.add('dark-mode');
-    } else {
-      this.isDark = false;
-      document.body.classList.remove('dark-mode');
-    }
+  constructor(private i18n: TranslationService) {}
 
-    // S'abonner aux changements de langue
-    this.currentLanguage = this.translationService.getCurrentLanguage();
-    this.languageSubscription = this.translationService.currentLanguage$.subscribe(
-      lang => this.currentLanguage = lang
-    );
-  }
-
-  ngOnDestroy(): void {
-    if (this.languageSubscription) {
-      this.languageSubscription.unsubscribe();
-    }
+  get lang(): Language {
+    return this.i18n.getCurrentLanguage();
   }
 
   @HostListener('window:scroll')
-  onWindowScroll() {
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
-    
-    this.isScrolled = scrollTop > 100;
-    
-    if (Math.abs(scrollTop - this.lastScrollTop) > this.scrollThreshold) {
-      if (scrollTop > this.lastScrollTop && scrollTop > this.hideThreshold) {
-        this.isHeaderVisible = false;
-      } else {
-        this.isHeaderVisible = true;
-      }
-      
-      this.lastScrollTop = scrollTop;
-    }
-    
-    if (scrollTop <= this.hideThreshold) {
-      this.isHeaderVisible = true;
+  onScroll(): void {
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    this.scrolled = y > 8;
+    this.progress = max > 0 ? Math.min(y / max, 1) : 0;
+
+    // Highlight the section currently in view
+    const probe = y + window.innerHeight * 0.35;
+    this.active = '';
+    for (const { id } of this.links) {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= probe) { this.active = id; }
     }
   }
 
-  toggleDarkMode(): void {
-    const body = document.body;
-    this.isDark = !this.isDark;
-    
-    if (this.isDark) {
-      body.classList.add('dark-mode');
-      localStorage.setItem('darkMode', 'true');
-    } else {
-      body.classList.remove('dark-mode');
-      localStorage.setItem('darkMode', 'false');
+  go(id: string, event: Event): void {
+    event.preventDefault();
+    if (id === 'top') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
     }
-    
-    // Forcer la détection de changement
-    setTimeout(() => {
-      // S'assurer que le changement est bien appliqué
-    }, 0);
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   toggleLanguage(): void {
-    const newLanguage: Language = this.currentLanguage === 'fr' ? 'en' : 'fr';
-    this.translationService.setLanguage(newLanguage);
-    // La mise à jour de currentLanguage se fera via l'observable
+    this.i18n.setLanguage(this.lang === 'fr' ? 'en' : 'fr');
   }
 
-  /** Défile vers une section sans déclencher le routeur Angular (évite NG04002) */
-  scrollToSection(sectionId: string, event: Event): void {
-    event.preventDefault();
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  translate(key: string): string {
-    return this.translationService.translate(key);
-  }
-
-  getIcon(name: string, size: number = 20): string {
-    return this.iconService.getIcon(name, size);
+  toggleTheme(): void {
+    this.dark = !this.dark;
+    this.spin = true;
+    setTimeout(() => (this.spin = false), 500);
+    document.documentElement.classList.toggle('dark', this.dark);
+    try { localStorage.setItem('theme', this.dark ? 'dark' : 'light'); } catch { /* ignore */ }
   }
 }

@@ -2,155 +2,102 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 
 export type Language = 'fr' | 'en';
+export type Localized = { fr: string; en: string };
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class TranslationService {
-  private currentLanguageSubject = new BehaviorSubject<Language>('fr');
-  public currentLanguage$: Observable<Language> = this.currentLanguageSubject.asObservable();
+  private readonly lang$ = new BehaviorSubject<Language>(this.initialLanguage());
+  readonly currentLanguage$: Observable<Language> = this.lang$.asObservable();
 
-  private translations: { [key: string]: { fr: string; en: string } } = {
-    // Header
-    'nav.home': { fr: 'Accueil', en: 'Home' },
+  private readonly dict: Record<string, Localized> = {
+    // Navigation
     'nav.about': { fr: 'À propos', en: 'About' },
-    'nav.skills': { fr: 'Compétences', en: 'Skills' },
-    'nav.projects': { fr: 'Projets', en: 'Projects' },
-    'nav.experience': { fr: 'Expérience', en: 'Experience' },
+    'nav.experience': { fr: 'Parcours', en: 'Experience' },
+    'nav.work': { fr: 'Projets', en: 'Work' },
     'nav.contact': { fr: 'Contact', en: 'Contact' },
 
     // Hero
-    'hero.greeting': { fr: 'Bonjour, je suis ', en: 'Hello, I am ' },
-    'hero.name': { fr: 'Djiby Thioub', en: 'Djiby Thioub' },
-    'hero.title': { fr: 'Ingénieur Logiciel & Tech Lead', en: 'Software Engineer & Tech Lead' },
-    'hero.description': { fr: 'J\'accompagne la conception et le développement de solutions web et mobiles modernes, alliant innovation, performance et qualité.', en: 'I support the design and development of modern web and mobile solutions, combining innovation, performance and quality.' },
-    'hero.cta': { fr: 'Me contacter', en: 'Contact me' },
-    'hero.scroll': { fr: 'Faites défiler', en: 'Scroll down' },
+    'hero.status': { fr: 'Disponible pour de nouveaux projets', en: 'Available for new projects' },
+    'hero.title': { fr: 'Ingénieur logiciel & Tech Lead', en: 'Software Engineer & Tech Lead' },
+    'hero.intro': {
+      fr: "Je conçois et développe des applications web et mobiles fiables, performantes et pensées pour leurs utilisateurs — de l'architecture jusqu'à la mise en production.",
+      en: 'I design and build reliable, high-performance web and mobile applications with their users in mind — from architecture to production.'
+    },
+    'hero.cta': { fr: 'Me contacter', en: 'Get in touch' },
+    'hero.cv': { fr: 'Télécharger le CV', en: 'Download résumé' },
+    'hero.location': { fr: 'Dakar, Sénégal', en: 'Dakar, Senegal' },
 
     // About
-    'about.tag': { fr: 'À propos', en: 'About' },
-    'about.title': { fr: 'Qui suis-je ?', en: 'Who am I?' },
-    'about.lead': { fr: 'Développeur fullstack passionné par la création de solutions web & mobiles modernes. Je transforme des idées en expériences digitales exceptionnelles.', en: 'Fullstack developer passionate about creating modern web & mobile solutions. I transform ideas into exceptional digital experiences.' },
-    'about.description': { fr: 'Fort de mon expérience en tant que Tech Lead chez Tooshare, Fullstack Developer chez Socium, et concepteur du back-office de Yoon, j\'ai développé une expertise complète dans l\'écosystème web moderne.', en: 'With my experience as Tech Lead at Tooshare, Fullstack Developer at Socium, and designer of Yoon\'s back-office, I have developed comprehensive expertise in the modern web ecosystem.' },
-    'about.motto': { fr: 'Impossible is nothing', en: 'Impossible is nothing' },
-    'about.downloadCV': { fr: 'Télécharger CV', en: 'Download CV' },
-    'about.contact': { fr: 'Me contacter', en: 'Contact me' },
-    'about.values.title': { fr: 'Ce qui me motive', en: 'What motivates me' },
-    'about.values.performance': { fr: 'Performance', en: 'Performance' },
-    'about.values.performance.desc': { fr: 'Optimisation constante pour des applications rapides et efficaces', en: 'Constant optimization for fast and efficient applications' },
-    'about.values.design': { fr: 'Design', en: 'Design' },
-    'about.values.design.desc': { fr: 'Interface utilisateur moderne et expérience utilisateur intuitive', en: 'Modern user interface and intuitive user experience' },
-    'about.values.innovation': { fr: 'Innovation', en: 'Innovation' },
-    'about.values.innovation.desc': { fr: 'Adoption des dernières technologies et meilleures pratiques', en: 'Adoption of the latest technologies and best practices' },
-    'about.values.collaboration': { fr: 'Collaboration', en: 'Collaboration' },
-    'about.values.collaboration.desc': { fr: 'Travail d\'équipe et communication transparente', en: 'Teamwork and transparent communication' },
-    'about.stats.experience': { fr: 'Années d\'expérience', en: 'Years of experience' },
-    'about.stats.projects': { fr: 'Projets réalisés', en: 'Projects completed' },
-    'about.stats.technologies': { fr: 'Technologies maîtrisées', en: 'Technologies mastered' },
-    'about.stats.clients': { fr: 'Clients satisfaits', en: 'Satisfied clients' },
-
-    // Skills
-    'skills.tag': { fr: 'Compétences', en: 'Skills' },
-    'skills.title': { fr: 'Mon expertise technique', en: 'My technical expertise' },
-    'skills.description': { fr: 'Découvrez les technologies que je maîtrise et mon niveau d\'expertise dans chaque domaine', en: 'Discover the technologies I master and my level of expertise in each field' },
-    'skills.exploring': { fr: 'En cours d\'exploration', en: 'Currently exploring' },
-    'skills.stats.technologies': { fr: 'Technologies', en: 'Technologies' },
-    'skills.stats.frameworks': { fr: 'Frameworks', en: 'Frameworks' },
-    'skills.stats.experience': { fr: 'Années d\'expérience', en: 'Years of experience' },
-    'skills.stats.projects': { fr: 'Projets réalisés', en: 'Projects completed' },
-    'skills.level.expert': { fr: 'Expert', en: 'Expert' },
-    'skills.level.advanced': { fr: 'Avancé', en: 'Advanced' },
-    'skills.level.intermediate': { fr: 'Intermédiaire', en: 'Intermediate' },
-    'skills.level.beginner': { fr: 'Débutant', en: 'Beginner' },
-
-    // Projects
-    'projects.tag': { fr: 'Portfolio', en: 'Portfolio' },
-    'projects.title': { fr: 'Mes réalisations', en: 'My projects' },
-    'projects.description': { fr: 'Découvrez une sélection de mes projets les plus marquants, des applications web aux solutions mobiles', en: 'Discover a selection of my most notable projects, from web applications to mobile solutions' },
-    'projects.featured': { fr: 'Featured', en: 'Featured' },
-    'projects.view': { fr: 'Voir le projet', en: 'View project' },
-    'projects.github': { fr: 'GitHub', en: 'GitHub' },
-    'projects.status.completed': { fr: 'Terminé', en: 'Completed' },
-    'projects.status.inProgress': { fr: 'En cours', en: 'In progress' },
-    'projects.status.maintenance': { fr: 'En maintenance', en: 'Under maintenance' },
-    'projects.noProjects': { fr: 'Aucun projet trouvé', en: 'No projects found' },
-    'projects.tryCategory': { fr: 'Essayez de sélectionner une autre catégorie', en: 'Try selecting another category' },
-    'projects.cta.title': { fr: 'Intéressé par mon travail ?', en: 'Interested in my work?' },
-    'projects.cta.description': { fr: 'Discutons de votre prochain projet ensemble', en: 'Let\'s discuss your next project together' },
-    'projects.category.all': { fr: 'Tous', en: 'All' },
-    'projects.category.web': { fr: 'Web Development', en: 'Web Development' },
-    'projects.category.mobile': { fr: 'Mobile Development', en: 'Mobile Development' },
-    'projects.category.design': { fr: 'UI/UX Design', en: 'UI/UX Design' },
-    'projects.stats.projects': { fr: 'Projets réalisés', en: 'Projects completed' },
-    'projects.stats.technologies': { fr: 'Technologies utilisées', en: 'Technologies used' },
-    'projects.stats.clients': { fr: 'Clients satisfaits', en: 'Satisfied clients' },
-    'projects.stats.experience': { fr: 'Années d\'expérience', en: 'Years of experience' },
-
-    // Project Descriptions
-    'projects.socium.description': { fr: 'Platforme SIRH moderne avec suivi des commandes, gestion des utilisateurs et tableau de bord analytics en temps réel.', en: 'Modern HRIS platform with order tracking, user management, and real-time analytics dashboard.' },
-    'projects.tooshare.description': { fr: 'Plateforme de partage et collaboration avec système de permissions avancé et interface utilisateur intuitive.', en: 'Sharing and collaboration platform with advanced permission system and intuitive user interface.' },
-    'projects.jaangal.description': { fr: 'Platforme edtech qui permet aux eleeves et etudiant d\'avoir un reseau social', en: 'Edtech platform allowing pupils and students to have a social network' },
-    'projects.rstb.description': { fr: 'Site vitrine moderne et responsive avec animations fluides et optimisation SEO avancée.', en: 'Modern and responsive showcase site with fluid animations and advanced SEO optimization.' },
-    'projects.daara.description': { fr: 'Application éducative webe gamifiée pour apprendre la programmation avec des défis interactifs.', en: 'Gamified web educational application to learn programming with interactive challenges.' },
-    'projects.denkane.description': { fr: 'Refonte complète de l\'application mobile de gestion des transactions financières Orange Money.', en: 'Complete redesign of the Orange Money financial transaction management mobile application.' },
-    'projects.cuberfit.description': { fr: 'Application de suivi sportif avec géolocalisation, statistiques détaillées et défis communautaires.', en: 'Sports tracking application with geolocation, detailed statistics, and community challenges.' },
+    'about.label': { fr: 'À propos', en: 'About' },
+    'about.p1': {
+      fr: "Ingénieur backend senior et Tech Lead full-stack, j'accompagne startups et entreprises dans la conception de produits numériques : plateformes SaaS, back-offices, applications mobiles et intégrations d'entreprise.",
+      en: 'Senior backend engineer and full-stack Tech Lead, I help startups and companies build digital products: SaaS platforms, back-offices, mobile apps and enterprise integrations.'
+    },
+    'about.p2': {
+      fr: "Aujourd'hui Tech Lead chez Cuberfit, j'ai plus de 7 ans d'expérience sur Node.js, TypeScript, NestJS et PostgreSQL : API REST, modélisation de données, sécurité, paiements (Wave, Orange Money), traitements asynchrones et mise en production. J'attache une importance particulière à la qualité du code et à une collaboration claire avec les équipes produit.",
+      en: "Currently Tech Lead at Cuberfit, I have 7+ years of experience with Node.js, TypeScript, NestJS and PostgreSQL: REST APIs, data modelling, security, payments (Wave, Orange Money), async processing and production support. I care deeply about code quality and clear collaboration with product teams."
+    },
+    'about.stat.years': { fr: "Années d'expérience", en: 'Years of experience' },
+    'about.stat.projects': { fr: 'Projets livrés', en: 'Projects shipped' },
+    'about.stat.clients': { fr: 'Clients accompagnés', en: 'Clients served' },
 
     // Experience
-    'experience.tag': { fr: 'Expérience', en: 'Experience' },
-    'experience.title': { fr: 'Mon parcours professionnel', en: 'My professional journey' },
+    'experience.label': { fr: 'Parcours', en: 'Experience' },
+    'experience.more': { fr: 'Détails', en: 'Details' },
+    'experience.less': { fr: 'Réduire', en: 'Less' },
+    'experience.education': { fr: 'Formation', en: 'Education' },
+    'experience.languages': { fr: 'Langues', en: 'Languages' },
+
+    // Skills
+    'skills.label': { fr: 'Compétences', en: 'Skills' },
+
+    // Work
+    'work.label': { fr: 'Projets choisis', en: 'Selected work' },
+    'work.visit': { fr: 'Voir le site', en: 'Visit site' },
+    'work.ongoing': { fr: 'En cours', en: 'Ongoing' },
 
     // Contact
-    'contact.tag': { fr: 'Contact', en: 'Contact' },
-    'contact.title': { fr: 'Travaillons ensemble', en: 'Let\'s work together' },
-    'contact.description': { fr: 'Une idée de projet ? Contactez-moi !', en: 'Have a project idea? Contact me!' },
-    'contact.info.email': { fr: 'Email', en: 'Email' },
-    'contact.info.phone': { fr: 'Téléphone', en: 'Phone' },
-    'contact.info.location': { fr: 'Localisation', en: 'Location' },
-    'contact.info.location.value': { fr: 'Dakar, Sénégal', en: 'Dakar, Senegal' },
-    'contact.form.name': { fr: 'Nom', en: 'Name' },
-    'contact.form.namePlaceholder': { fr: 'Votre nom', en: 'Your name' },
-    'contact.form.email': { fr: 'Email', en: 'Email' },
-    'contact.form.emailPlaceholder': { fr: 'votre.email@exemple.com', en: 'your.email@example.com' },
-    'contact.form.message': { fr: 'Message', en: 'Message' },
-    'contact.form.messagePlaceholder': { fr: 'Votre message...', en: 'Your message...' },
-    'contact.form.send': { fr: 'Envoyer', en: 'Send' },
-    'contact.form.sending': { fr: 'Envoi...', en: 'Sending...' },
-    'contact.form.success': { fr: 'Message envoyé avec succès !', en: 'Message sent successfully!' }
+    'contact.label': { fr: 'Contact', en: 'Contact' },
+    'contact.title': { fr: 'Un projet en tête ? Parlons-en.', en: "Have a project in mind? Let's talk." },
+    'contact.text': {
+      fr: 'Je réponds généralement sous 24 heures. Le moyen le plus simple est de m’écrire par e-mail.',
+      en: 'I usually reply within 24 hours. The easiest way to reach me is by email.'
+    },
+    'contact.email': { fr: 'E-mail', en: 'Email' },
+    'contact.phone': { fr: 'Téléphone', en: 'Phone' },
+    'contact.location': { fr: 'Localisation', en: 'Location' },
+    'contact.elsewhere': { fr: 'Ailleurs', en: 'Elsewhere' },
+
+    // Footer
+    'footer.built': { fr: 'Conçu et développé avec Angular.', en: 'Designed and built with Angular.' },
+    'footer.top': { fr: 'Haut de page', en: 'Back to top' }
   };
 
-  constructor() {
-    // Charger la langue sauvegardée
-    const savedLanguage = localStorage.getItem('language') as Language;
-    if (savedLanguage && (savedLanguage === 'fr' || savedLanguage === 'en')) {
-      this.currentLanguageSubject.next(savedLanguage);
-    } else {
-      // Détecter la langue du navigateur
-      const browserLang = navigator.language.split('-')[0];
-      this.currentLanguageSubject.next(browserLang === 'en' ? 'en' : 'fr');
-    }
-  }
-
   getCurrentLanguage(): Language {
-    return this.currentLanguageSubject.value;
+    return this.lang$.value;
   }
 
-  setLanguage(language: Language): void {
-    this.currentLanguageSubject.next(language);
-    localStorage.setItem('language', language);
+  setLanguage(lang: Language): void {
+    this.lang$.next(lang);
+    document.documentElement.lang = lang;
+    try { localStorage.setItem('language', lang); } catch { /* ignore */ }
   }
 
-  translate(key: string): string {
-    const translation = this.translations[key];
-    if (!translation) {
-      console.warn(`Translation key "${key}" not found`);
-      return key;
+  /** Accepts a dictionary key or an inline { fr, en } object. */
+  translate(value: string | Localized): string {
+    const lang = this.lang$.value;
+    if (typeof value !== 'string') {
+      return value[lang] ?? value.fr;
     }
-    return translation[this.currentLanguageSubject.value] || translation['fr'];
+    const entry = this.dict[value];
+    return entry ? entry[lang] : value;
   }
 
-  // Méthode pour obtenir une traduction directement (pour les templates)
-  get(key: string): string {
-    return this.translate(key);
+  private initialLanguage(): Language {
+    try {
+      const saved = localStorage.getItem('language');
+      if (saved === 'fr' || saved === 'en') { return saved; }
+    } catch { /* ignore */ }
+    return navigator.language?.startsWith('en') ? 'en' : 'fr';
   }
 }
-

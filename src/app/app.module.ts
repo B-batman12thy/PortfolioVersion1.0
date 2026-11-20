@@ -3,32 +3,32 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { HeaderComponent } from './components/header/header.component';
 import { HeroComponent } from './components/hero/hero.component';
 import { AboutComponent } from './components/about/about.component';
+import { ExperienceComponent } from './components/experience/experience.component';
 import { SkillsComponent } from './components/skills/skills.component';
 import { ProjectsComponent } from './components/projects/projects.component';
-import { ExperienceComponent } from './components/experience/experience.component';
 import { ContactComponent } from './components/contact/contact.component';
-import { HeaderComponent } from './components/header/header.component';
-import { FormsModule } from '@angular/forms';
+import { TranslatePipe } from './shared/translate.pipe';
+import { RevealDirective } from './shared/reveal.directive';
+import { CountUpDirective } from './shared/count-up.directive';
 
 @NgModule({
   declarations: [
     AppComponent,
+    HeaderComponent,
     HeroComponent,
     AboutComponent,
+    ExperienceComponent,
     SkillsComponent,
     ProjectsComponent,
-    ExperienceComponent,
     ContactComponent,
-    HeaderComponent
+    TranslatePipe,
+    RevealDirective,
+    CountUpDirective
   ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    FormsModule, // Import FormsModule for template-driven forms
-  ],
-  providers: [],
+  imports: [BrowserModule, AppRoutingModule],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {}

@@ -1,7 +1,44 @@
-<section class="experience" id="experience">
-    <h2>Expérience</h2>
-    <ul>
-      <li><strong>Tech Lead</strong> Tooshare (2024 - maintenant)</li>
-      <li><strong>Dev Fullstack</strong>  Socium (2023 - 2024)</li>
-    </ul>
-  </section>
+<section class="section" id="experience" reveal>
+  <div class="container section-grid">
+    <h2 class="section-label" reveal>{{ 'experience.label' | t }}</h2>
+
+    <div>
+      <ol class="timeline">
+        <li *ngFor="let e of experiences; let i = index" class="item" [class.open]="open === i"
+            reveal [revealDelay]="(i % 4) * 80">
+          <button type="button" class="head" (click)="toggle(i)" [attr.aria-expanded]="open === i">
+            <span class="period">{{ e.period | t }}</span>
+            <span class="main">
+              <span class="title">
+                {{ e.role | t }} <span class="at">· {{ e.company }}</span>
+                <span class="tag" *ngIf="e.type">{{ e.type | t }}</span>
+              </span>
+              <span class="summary">{{ e.summary | t }}</span>
+              <span class="stack">{{ e.stack.join(' · ') }}</span>
+            </span>
+            <span class="toggle" aria-hidden="true"><i></i><i></i></span>
+          </button>
+
+          <div class="details">
+            <div class="details-inner">
+              <ul>
+                <li *ngFor="let h of e.highlights">{{ h | t }}</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <dl class="education" reveal>
+        <div>
+          <dt>{{ 'experience.education' | t }}</dt>
+          <dd>{{ education.degree | t }} <span class="at">· {{ education.school }}</span></dd>
+        </div>
+        <div>
+          <dt>{{ 'experience.languages' | t }}</dt>
+          <dd>{{ education.languages | t }}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>

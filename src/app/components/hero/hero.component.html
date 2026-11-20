@@ -1,57 +1,41 @@
-<section class="hero" id="hero">
-  <!-- Bulles animées optimisées -->
-  <div class="background-bubbles">
-    <span class="bubble bubble-1"></span>
-    <span class="bubble bubble-2"></span>
-    <span class="bubble bubble-3"></span>
-    <span class="bubble bubble-4"></span>
-    <span class="bubble bubble-5"></span>
-    <span class="bubble bubble-6"></span>
-    <span class="bubble bubble-7"></span>
-    <span class="bubble bubble-8"></span>
-    <span class="bubble bubble-9"></span>
-    <span class="bubble bubble-10"></span>
-    <span class="bubble bubble-11"></span>
-    <span class="bubble bubble-12"></span>
-    <span class="bubble bubble-13"></span>
-    <span class="bubble bubble-14"></span>
-    <span class="bubble bubble-15"></span>
-    <span class="bubble bubble-16"></span>
-    <span class="bubble bubble-17"></span>
-    <span class="bubble bubble-18"></span>
-    <span class="bubble bubble-19"></span>
-    <span class="bubble bubble-20"></span>
-  </div>
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="intro">
+      <p class="status fade" style="--d: 100ms"><span class="dot"></span>{{ 'hero.status' | t }}</p>
 
-  <!-- Système de particules -->
-  <div class="particles" aria-hidden="true"></div>
+      <h1 aria-label="Djiby Thioub">
+        <span class="line"><span class="word" style="--d: 200ms">Djiby</span></span>
+        <span class="line"><span class="word" style="--d: 320ms">Thioub</span></span>
+      </h1>
 
-  <!-- Contenu principal -->
-  <div class="hero-content">
-    <div class="left">
-      <div class="typing-text" [innerHTML]="displayedText"></div>
-      <button type="button" class="btn-secondary" (click)="scrollToContact()" aria-label="Aller à la section contact">
-        <span class="btn-icon" [innerHTML]="getIcon('mail', 18)"></span>
-        {{ translate('hero.cta') }}
-      </button>
-    </div>
-    
-    <div class="right">
-      <div class="image-container">
-        <img src="assets/djisonn.png" 
-             alt="Djiby Thioub - Ingénieur Logiciel & Tech Lead"
-             loading="eager"
-             class="hero-image" />
-        <div class="image-overlay" aria-hidden="true"></div>
+      <p class="role fade" style="--d: 550ms">{{ 'hero.title' | t }} <span class="muted">· {{ 'hero.location' | t }}</span></p>
+
+      <p class="lead fade" style="--d: 650ms">{{ 'hero.intro' | t }}</p>
+
+      <div class="cta fade" style="--d: 750ms">
+        <a href="#contact" class="btn primary" (click)="toContact($event)">
+          {{ 'hero.cta' | t }}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a [href]="profile.cv" download class="btn ghost">
+          {{ 'hero.cv' | t }}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
       </div>
+
+      <ul class="socials fade" style="--d: 850ms">
+        <li *ngFor="let s of profile.socials">
+          <a [href]="s.url" target="_blank" rel="noopener" class="link">{{ s.label }}</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="portrait">
+      <img src="assets/djisonn.png" alt="Portrait de Djiby Thioub" width="1024" height="1536" loading="eager">
     </div>
   </div>
 
-  <!-- Indicateur de scroll -->
-  <div class="scroll-indicator" aria-hidden="true">
-    <div class="scroll-mouse">
-      <div class="scroll-wheel"></div>
-    </div>
-    <span class="scroll-text">{{ translate('hero.scroll') }}</span>
-  </div>
+  <a href="#about" class="scroll-cue" (click)="toAbout($event)" aria-label="Scroll">
+    <span></span>
+  </a>
 </section>
