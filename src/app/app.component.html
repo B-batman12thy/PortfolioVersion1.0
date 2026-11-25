@@ -1,17 +1,20 @@
+<!-- Preloader -->
+<div class="loader" *ngIf="loading" [class.out]="leaving" aria-hidden="true">
+  <div class="loader-inner">
+    <img src="assets/djisonn.png" alt="" class="loader-avatar">
+    <div class="loader-bar"><span [style.transform]="'scaleX(' + progress / 100 + ')'"></span></div>
+    <div class="loader-meta">
+      <span>{{ 'loader.label' | t }}</span>
+      <span>{{ progressLabel }}</span>
+    </div>
+  </div>
+</div>
+
+<canvas #stars class="stars" aria-hidden="true"></canvas>
+
 <app-header></app-header>
 
 <main>
-  <app-hero></app-hero>
-  <app-about></app-about>
-  <app-experience></app-experience>
-  <app-skills></app-skills>
-  <app-projects></app-projects>
+  <router-outlet></router-outlet>
   <app-contact></app-contact>
 </main>
-
-<footer class="footer">
-  <div class="container footer-inner">
-    <span>© {{ year }} {{ name }}. {{ 'footer.built' | t }}</span>
-    <a href="#top" class="link" (click)="toTop($event)">{{ 'footer.top' | t }} ↑</a>
-  </div>
-</footer>

@@ -1,44 +1,38 @@
-<section class="section" id="experience" reveal>
-  <div class="container section-grid">
-    <h2 class="section-label" reveal>{{ 'experience.label' | t }}</h2>
+<section class="section" id="journey">
+  <div class="container">
+    <h2 class="section-title" reveal>{{ 'journey.title' | t }}</h2>
 
-    <div>
-      <ol class="timeline">
-        <li *ngFor="let e of experiences; let i = index" class="item" [class.open]="open === i"
-            reveal [revealDelay]="(i % 4) * 80">
-          <button type="button" class="head" (click)="toggle(i)" [attr.aria-expanded]="open === i">
-            <span class="period">{{ e.period | t }}</span>
-            <span class="main">
-              <span class="title">
-                {{ e.role | t }} <span class="at">· {{ e.company }}</span>
-                <span class="tag" *ngIf="e.type">{{ e.type | t }}</span>
-              </span>
-              <span class="summary">{{ e.summary | t }}</span>
-              <span class="stack">{{ e.stack.join(' · ') }}</span>
-            </span>
-            <span class="toggle" aria-hidden="true"><i></i><i></i></span>
-          </button>
-
-          <div class="details">
-            <div class="details-inner">
-              <ul>
-                <li *ngFor="let h of e.highlights">{{ h | t }}</li>
-              </ul>
-            </div>
+    <ol class="table">
+      <li *ngFor="let e of experiences; let i = index" class="row" [class.open]="open === i"
+          reveal [revealDelay]="i * 70">
+        <button type="button" class="line" (click)="toggle(i)" [attr.aria-expanded]="open === i">
+          <span class="role">{{ e.role | t }}</span>
+          <span class="company">{{ e.company }}</span>
+          <span class="type mono">{{ (e.type || fullTime) | t }}</span>
+          <span class="period mono">{{ e.period | t }}</span>
+          <span class="plus" aria-hidden="true"><i></i><i></i></span>
+        </button>
+        <div class="details">
+          <div class="details-inner">
+            <p class="summary">{{ e.summary | t }}</p>
+            <ul>
+              <li *ngFor="let h of e.highlights">{{ h | t }}</li>
+            </ul>
+            <p class="stack mono">{{ e.stack.join(' · ') }}</p>
           </div>
-        </li>
-      </ol>
+        </div>
+      </li>
+      <li class="row static" reveal>
+        <div class="line">
+          <span class="role">{{ education.degree | t }}</span>
+          <span class="company">ISI</span>
+          <span class="type mono">{{ 'journey.education' | t }}</span>
+          <span class="period mono">Dakar</span>
+          <span></span>
+        </div>
+      </li>
+    </ol>
 
-      <dl class="education" reveal>
-        <div>
-          <dt>{{ 'experience.education' | t }}</dt>
-          <dd>{{ education.degree | t }} <span class="at">· {{ education.school }}</span></dd>
-        </div>
-        <div>
-          <dt>{{ 'experience.languages' | t }}</dt>
-          <dd>{{ education.languages | t }}</dd>
-        </div>
-      </dl>
-    </div>
+    <p class="langs mono" reveal>{{ 'journey.languages' | t }} — {{ education.languages | t }}</p>
   </div>
 </section>

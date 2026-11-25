@@ -1,91 +1,145 @@
-.head { margin-bottom: 32px; }
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 40px;
+  margin-bottom: 48px;
+  border-bottom: 1px solid var(--line);
+}
 
-.grid {
+.filters {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+}
+
+.filter {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--muted);
+  transition: color .3s ease, background-color .3s ease;
+
+  sup { font-size: 10px; margin-left: 2px; opacity: .7; }
+  &:hover { color: var(--fg); }
+  &.active { color: var(--fg); background: var(--line); }
+}
+
+.list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 48px 32px;
+  gap: 20px;
+  transition: opacity .25s ease, transform .25s ease;
+
+  &.switching { opacity: 0; transform: translateY(8px); }
 }
 
-.project {
-  display: block;
-
-  &:hover {
-    img { transform: scale(1.05); filter: grayscale(0%); }
-    .view { opacity: 1; transform: none; }
-    .thumb::after { opacity: 1; }
-    .arrow { opacity: 1; transform: translate(2px, -2px); }
-  }
+.row {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 16px;
 }
 
-.thumb {
+/* ---------- Media card ---------- */
+.media {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  overflow: hidden;
+
+  &:hover img { transform: scale(1.04); }
+}
+
+.shot {
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  background: var(--bg-soft);
+  border-radius: 14px;
+  background: var(--bg-elev);
 
   img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: top center;
-    filter: grayscale(35%);
-    transition: transform .9s var(--ease-out), filter .6s ease;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, .45), transparent 55%);
-    opacity: 0;
-    transition: opacity .4s ease;
+    object-position: center;
+    transition: transform 1s var(--ease);
   }
 }
 
-.view {
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 18px 4px 2px;
+
+  h3 {
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    margin-bottom: 2px;
+  }
+}
+
+.badge {
   position: absolute;
-  left: 16px;
-  bottom: 14px;
-  z-index: 1;
-  font-size: 13px;
-  font-weight: 500;
-  color: #fff;
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity .4s ease, transform .5s var(--ease-out);
+  top: 30px;
+  left: 30px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 11px;
+}
+
+/* ---------- Info card ---------- */
+.info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.desc {
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+
+  p { font-size: 15px; line-height: 1.6; }
 }
 
 .meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  margin-top: 18px;
+  padding: 0 6px 6px;
+
+  .stack {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--muted);
+  }
 }
 
-h3 {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: -.01em;
+.visit {
+  margin-top: 20px;
+  padding: 0 18px 0 8px;
+
+  .dots-ico { margin-left: 0; transition: transform .4s var(--ease); }
+  &:hover .dots-ico { transform: rotate(45deg); }
 }
 
-.arrow { opacity: .35; transition: opacity .25s ease, transform .3s var(--ease-out); }
-
-.year {
-  font-size: 13px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.desc { margin-top: 6px; font-size: 15px; color: var(--muted); }
-.stack { margin-top: 10px; font-size: 12px; color: var(--subtle); letter-spacing: .01em; }
-
-@media (max-width: 720px) {
-  .grid { grid-template-columns: 1fr; gap: 40px; }
+@media (max-width: 860px) {
+  .row { grid-template-columns: 1fr; }
 }

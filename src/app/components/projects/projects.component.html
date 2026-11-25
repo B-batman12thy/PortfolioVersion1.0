@@ -1,28 +1,48 @@
-<section class="section" id="work" reveal>
+<section class="section" id="work">
   <div class="container">
-    <div class="section-grid head">
-      <h2 class="section-label" reveal>{{ 'work.label' | t }}</h2>
+    <div class="head" reveal>
+      <h2 class="section-title">{{ 'work.title' | t }}</h2>
+
+      <div class="filters" role="tablist">
+        <button type="button" *ngFor="let c of categories" role="tab" class="filter"
+                [class.active]="filter === c.id" [attr.aria-selected]="filter === c.id" (click)="setFilter(c.id)">
+          {{ c.label | t }} <sup class="mono">{{ count(c.id) }}</sup>
+        </button>
+      </div>
     </div>
 
-    <div class="grid">
-      <a *ngFor="let p of projects; let i = index" class="project" [href]="p.url" target="_blank" rel="noopener"
-         reveal [revealDelay]="(i % 2) * 120">
-        <div class="thumb">
-          <img [src]="p.image" [alt]="p.title" loading="lazy">
-          <span class="view">{{ 'work.visit' | t }} ↗</span>
-        </div>
+    <div class="list" [class.switching]="switching">
+      <article *ngFor="let p of visible; let i = index; trackBy: trackTitle" class="row" reveal>
+        <a class="media" [href]="p.url" target="_blank" rel="noopener">
+          <div class="shot">
+            <img [src]="p.image" [alt]="p.title" loading="lazy">
+          </div>
+          <div class="caption">
+            <div>
+              <h3>{{ p.title }}</h3>
+              <span class="mono">{{ categoryLabel(p.category) | t }}</span>
+            </div>
+            <span class="mono">{{ 'work.year' | t }}: {{ p.year }}</span>
+          </div>
+          <span class="badge mono" *ngIf="p.ongoing">{{ 'work.ongoing' | t }}</span>
+        </a>
 
-        <div class="meta">
-          <h3>
-            {{ p.title }}
-            <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </h3>
-          <span class="year">{{ p.ongoing ? ('work.ongoing' | t) : p.year }}</span>
+        <div class="info">
+          <div class="desc">
+            <p>{{ p.description | t }}</p>
+          </div>
+          <div class="meta">
+            <p class="mono">{{ 'work.role' | t }}: {{ p.role | t }}</p>
+            <p class="stack">{{ p.stack.join(' · ') }}</p>
+            <a [href]="p.url" target="_blank" rel="noopener" class="pill solid visit">
+              <span class="dots-ico">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+              {{ 'work.visit' | t }}
+            </a>
+          </div>
         </div>
-
-        <p class="desc">{{ p.description | t }}</p>
-        <p class="stack">{{ p.stack.join(' · ') }}</p>
-      </a>
+      </article>
     </div>
   </div>
 </section>

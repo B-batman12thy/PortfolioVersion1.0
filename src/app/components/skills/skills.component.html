@@ -1,14 +1,15 @@
-<section class="section" id="skills" reveal>
-  <div class="container section-grid">
-    <h2 class="section-label" reveal>{{ 'skills.label' | t }}</h2>
+<section class="section" id="stack">
+  <div class="container">
+    <h2 class="section-title" reveal>{{ 'stack.title' | t }}</h2>
 
-    <dl class="skills">
-      <div *ngFor="let g of skills; let i = index" class="row" reveal [revealDelay]="i * 70">
-        <dt>{{ g.group | t }}</dt>
-        <dd>
-          <span *ngFor="let item of g.items" class="chip">{{ item }}</span>
-        </dd>
+    <div class="grid">
+      <div *ngFor="let g of skills; let i = index" class="card" reveal [revealDelay]="(i % 4) * 80"
+           (mousemove)="glow($event)">
+        <p class="mono">{{ (i + 1).toString().padStart(2, '0') }} — {{ g.group | t }}</p>
+        <ul>
+          <li *ngFor="let item of g.items">{{ item }}</li>
+        </ul>
       </div>
-    </dl>
+    </div>
   </div>
 </section>

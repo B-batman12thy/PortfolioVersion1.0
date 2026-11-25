@@ -9,14 +9,25 @@ export const PROFILE = {
   socials: [
     { label: 'GitHub', url: 'https://github.com/B-batman12thy' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/djiby-thioub-583880169/' },
-    { label: 'X', url: 'https://x.com/djibythioub' }
-  ]
+    { label: 'X', url: 'https://x.com/djibythioub' },
+    { label: 'YouTube', url: 'https://www.youtube.com/@All_mightyDev' },
+    { label: 'TikTok', url: 'https://www.tiktok.com/@all_mightydev' }
+  ],
+  youtube: 'https://www.youtube.com/@All_mightyDev',
+  tiktok: 'https://www.tiktok.com/@all_mightydev'
 };
 
 export const STATS = [
-  { value: '7+', key: 'about.stat.years' },
-  { value: '30+', key: 'about.stat.projects' },
-  { value: '20+', key: 'about.stat.clients' }
+  { value: '7+', key: 'stat.years' },
+  { value: '30+', key: 'stat.projects' },
+  { value: '20+', key: 'stat.clients' }
+];
+
+export const ROLES: Localized[] = [
+  { fr: 'Tech Lead', en: 'Tech Lead' },
+  { fr: 'Ingénieur Backend Senior', en: 'Senior Backend Engineer' },
+  { fr: 'Architecte SaaS', en: 'SaaS Architect' },
+  { fr: 'Développeur Full-Stack', en: 'Full-Stack Developer' }
 ];
 
 export interface Experience {
@@ -130,8 +141,19 @@ export const SKILLS: { group: Localized; items: string[] }[] = [
   { group: { fr: 'IA', en: 'AI' }, items: ['Évaluation de code IA', 'OpenAI API', 'Claude API', 'RAG'] }
 ];
 
+export type Category = 'saas' | 'web' | 'mobile';
+
+export const CATEGORIES: { id: Category | 'all'; label: Localized }[] = [
+  { id: 'all', label: { fr: 'Tous', en: 'All' } },
+  { id: 'saas', label: { fr: 'SaaS', en: 'SaaS' } },
+  { id: 'web', label: { fr: 'Web', en: 'Websites' } },
+  { id: 'mobile', label: { fr: 'Mobile', en: 'Mobile' } }
+];
+
 export interface Project {
   title: string;
+  category: Category;
+  role: Localized;
   year: string;
   ongoing?: boolean;
   url: string;
@@ -143,6 +165,8 @@ export interface Project {
 export const PROJECTS: Project[] = [
   {
     title: 'Socium',
+    category: 'saas',
+    role: { fr: 'Développeur Full-Stack', en: 'Full-Stack Developer' },
     year: '2024',
     url: 'https://socium.link/',
     image: 'assets/socium.jpeg',
@@ -154,6 +178,8 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'Tooshare',
+    category: 'saas',
+    role: { fr: 'Ingénieur Full-Stack', en: 'Full-Stack Engineer' },
     year: '2023',
     url: 'https://www.tooshare.com/',
     image: 'assets/tooshare.jpg',
@@ -165,6 +191,8 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'Cuberfit',
+    category: 'mobile',
+    role: { fr: 'Tech Lead', en: 'Tech Lead' },
     year: '2024',
     ongoing: true,
     url: 'https://www.cuberfit.com',
@@ -177,6 +205,8 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'Jaangal',
+    category: 'web',
+    role: { fr: 'Développeur', en: 'Developer' },
     year: '2024',
     url: 'https://app-demo.jaangal.com/',
     image: 'assets/jaangal.png',
@@ -188,6 +218,8 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'RSTB',
+    category: 'web',
+    role: { fr: 'Développeur Front-End', en: 'Front-End Developer' },
     year: '2025',
     url: 'https://rstb-link.com/',
     image: 'assets/rstb.webp',
@@ -199,6 +231,8 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'Daara Academy',
+    category: 'web',
+    role: { fr: 'Développeur', en: 'Developer' },
     year: '2023',
     url: 'https://daaraacademy.com/',
     image: 'assets/daaara-academy.png',
@@ -210,6 +244,8 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'Denkane',
+    category: 'mobile',
+    role: { fr: 'Développeur Backend', en: 'Backend Developer' },
     year: '2023',
     url: 'https://denkane.sn',
     image: 'assets/denkane.jpg',

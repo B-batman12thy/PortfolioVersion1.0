@@ -1,15 +1,29 @@
-<section class="section" id="about" reveal>
-  <div class="container section-grid">
-    <h2 class="section-label" reveal>{{ 'about.label' | t }}</h2>
+<section class="clients">
+  <div class="container">
+    <div class="frame clients-frame">
+      <p class="mono label">{{ 'clients.label' | t }}</p>
+      <div class="marquee" aria-label="Clients">
+        <div class="track">
+          <div class="logo" *ngFor="let c of loop" [title]="c.title">
+            <img [src]="c.image" [alt]="c.title" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <div>
-      <p class="text strong" reveal [revealDelay]="80">{{ 'about.p1' | t }}</p>
-      <p class="text" reveal [revealDelay]="160">{{ 'about.p2' | t }}</p>
+<section class="statement" #statement>
+  <div class="container">
+    <div class="frame inner">
+      <p class="big" [attr.aria-label]="'statement.text' | t">
+        <span *ngFor="let w of words; let i = index" class="w" [class.lit]="i < lit" aria-hidden="true">{{ w }} </span>
+      </p>
 
       <dl class="stats">
         <div *ngFor="let s of stats; let i = index" reveal [revealDelay]="i * 100">
-          <dt>{{ s.key | t }}</dt>
           <dd [countUp]="s.value">{{ s.value }}</dd>
+          <dt class="mono">{{ s.key | t }}</dt>
         </div>
       </dl>
     </div>

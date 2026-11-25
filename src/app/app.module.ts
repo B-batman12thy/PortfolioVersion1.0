@@ -10,7 +10,13 @@ import { ExperienceComponent } from './components/experience/experience.componen
 import { SkillsComponent } from './components/skills/skills.component';
 import { ProjectsComponent } from './components/projects/projects.component';
 import { ContactComponent } from './components/contact/contact.component';
+import { HomeComponent } from './components/home/home.component';
+import { BlogListComponent } from './components/blog-list/blog-list.component';
+import { ArticleComponent } from './components/article/article.component';
+import { BlogPreviewComponent } from './components/blog-preview/blog-preview.component';
+import { CreatorComponent } from './components/creator/creator.component';
 import { TranslatePipe } from './shared/translate.pipe';
+import { LocalDatePipe } from './shared/date.pipe';
 import { RevealDirective } from './shared/reveal.directive';
 import { CountUpDirective } from './shared/count-up.directive';
 
@@ -24,7 +30,13 @@ import { CountUpDirective } from './shared/count-up.directive';
     SkillsComponent,
     ProjectsComponent,
     ContactComponent,
+    HomeComponent,
+    BlogListComponent,
+    ArticleComponent,
+    BlogPreviewComponent,
+    CreatorComponent,
     TranslatePipe,
+    LocalDatePipe,
     RevealDirective,
     CountUpDirective
   ],

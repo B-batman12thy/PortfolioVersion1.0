@@ -1,0 +1,64 @@
+<span class="read-progress" [style.transform]="'scaleX(' + progress + ')'" aria-hidden="true"></span>
+
+<article class="section page" *ngIf="article; else missing">
+  <div class="container narrow">
+    <a routerLink="/blog" class="back mono">← {{ 'blog.back' | t }}</a>
+
+    <header class="head" reveal>
+      <p class="mono meta">{{ article.date | localDate }} — {{ article.readTime }} {{ 'blog.read' | t }}</p>
+      <h1>{{ article.title | t }}</h1>
+      <p class="excerpt">{{ article.excerpt | t }}</p>
+      <div class="tags">
+        <span *ngFor="let tag of article.tags" class="tag mono">{{ tag }}</span>
+      </div>
+    </header>
+
+    <div class="content" reveal>
+      <ng-container *ngFor="let b of article.blocks">
+        <p *ngIf="b.type === 'p'">{{ $any(b).text | t }}</p>
+        <h2 *ngIf="b.type === 'h2'">{{ $any(b).text | t }}</h2>
+        <ul *ngIf="b.type === 'ul'">
+          <li *ngFor="let item of $any(b).items">{{ item | t }}</li>
+        </ul>
+        <blockquote *ngIf="b.type === 'quote'">{{ $any(b).text | t }}</blockquote>
+        <figure *ngIf="b.type === 'code'" class="code">
+          <figcaption class="mono">{{ $any(b).lang }}</figcaption>
+          <pre><code>{{ $any(b).code }}</code></pre>
+        </figure>
+      </ng-container>
+
+      <a *ngIf="article.video" [href]="article.video.url" target="_blank" rel="noopener" class="pill solid video">
+        <span class="dots-ico">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+        {{ article.video.label | t }}
+      </a>
+    </div>
+
+    <footer class="foot">
+      <p class="author">
+        <img src="assets/djisonn.png" alt="">
+        <span>
+          <strong>Djiby Thioub</strong>
+          <small class="mono">Tech Lead · Senior Backend Engineer</small>
+        </span>
+      </p>
+
+      <a *ngIf="next && next.slug !== article.slug" [routerLink]="['/blog', next.slug]" class="next">
+        <span class="mono">{{ 'blog.next' | t }} →</span>
+        <span class="next-title">{{ next.title | t }}</span>
+      </a>
+    </footer>
+
+    <app-creator></app-creator>
+  </div>
+</article>
+
+<ng-template #missing>
+  <section class="section page">
+    <div class="container narrow">
+      <h1>{{ 'blog.notfound' | t }}</h1>
+      <a routerLink="/blog" class="pill" style="margin-top: 24px">← {{ 'blog.back' | t }}</a>
+    </div>
+  </section>
+</ng-template>

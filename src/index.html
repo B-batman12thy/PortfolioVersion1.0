@@ -1,23 +1,20 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="dark">
 <head>
   <meta charset="utf-8">
-  <title>Djiby Thioub — Ingénieur logiciel & Tech Lead</title>
+  <title>Djiby Thioub — Tech Lead & Senior Backend Engineer</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Djiby Thioub — Ingénieur logiciel et Tech Lead basé à Dakar. Conception et développement d'applications web et mobiles.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Djiby Thioub — Tech Lead et ingénieur backend senior basé à Dakar. Node.js, TypeScript, NestJS, architecture SaaS, web et mobile.">
+  <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
   <script>
     (function () {
       try {
-        var t = localStorage.getItem('theme');
-        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.classList.add('dark');
-        }
+        if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark');
       } catch (e) {}
     })();
   </script>

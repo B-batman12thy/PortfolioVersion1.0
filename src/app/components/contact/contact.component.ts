@@ -8,4 +8,10 @@ import { PROFILE } from '../../data/content';
 })
 export class ContactComponent {
   readonly profile = PROFILE;
+  readonly year = new Date().getFullYear();
+
+  toTop(event: Event): void {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 }

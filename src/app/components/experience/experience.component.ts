@@ -9,7 +9,8 @@ import { EDUCATION, EXPERIENCES } from '../../data/content';
 export class ExperienceComponent {
   readonly experiences = EXPERIENCES;
   readonly education = EDUCATION;
-  open: number | null = 0;
+  readonly fullTime = { fr: 'Temps plein', en: 'Full-time' };
+  open: number | null = null;
 
   toggle(i: number): void {
     this.open = this.open === i ? null : i;

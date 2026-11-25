@@ -1,34 +1,49 @@
-<section class="section" id="contact" reveal>
-  <div class="container section-grid">
-    <h2 class="section-label" reveal>{{ 'contact.label' | t }}</h2>
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="top" reveal>
+      <h2 class="title">{{ 'contact.title' | t }}</h2>
+      <p class="text">{{ 'contact.text' | t }}</p>
 
-    <div>
-      <h3 class="title" reveal [revealDelay]="80">{{ 'contact.title' | t }}</h3>
-      <p class="text" reveal [revealDelay]="160">{{ 'contact.text' | t }}</p>
+      <a class="mail" [href]="'mailto:' + profile.email">
+        <span>{{ profile.email }}</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
 
-      <div reveal [revealDelay]="240">
-        <a class="mail" [href]="'mailto:' + profile.email">
-          <span>{{ profile.email }}</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      <div class="actions">
+        <a [href]="'mailto:' + profile.email" class="pill solid">
+          <span class="dots-ico">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="2"/><circle cx="12" cy="6" r="1.6"/><circle cx="18" cy="12" r="2"/><circle cx="12" cy="18" r="1.6"/></svg>
+          </span>
+          {{ 'nav.cta' | t }}
         </a>
+        <a [href]="profile.cv" download class="pill">{{ 'contact.cv' | t }}</a>
       </div>
+    </div>
 
-      <dl class="info" reveal [revealDelay]="320">
-        <div>
-          <dt>{{ 'contact.phone' | t }}</dt>
-          <dd><a [href]="profile.phoneHref" class="link">{{ profile.phone }}</a></dd>
-        </div>
-        <div>
-          <dt>{{ 'contact.location' | t }}</dt>
-          <dd>{{ 'hero.location' | t }}</dd>
-        </div>
-        <div>
-          <dt>{{ 'contact.elsewhere' | t }}</dt>
-          <dd class="socials">
-            <a *ngFor="let s of profile.socials" [href]="s.url" target="_blank" rel="noopener" class="link">{{ s.label }}</a>
-          </dd>
-        </div>
-      </dl>
+    <div class="cols" reveal>
+      <div>
+        <p class="mono">{{ 'contact.phone' | t }}</p>
+        <a [href]="profile.phoneHref">{{ profile.phone }}</a>
+      </div>
+      <div>
+        <p class="mono">{{ 'contact.location' | t }}</p>
+        <span>{{ 'contact.location.value' | t }}</span>
+      </div>
+      <div>
+        <p class="mono">{{ 'contact.social' | t }}</p>
+        <nav class="socials">
+          <a *ngFor="let s of profile.socials" [href]="s.url" target="_blank" rel="noopener">{{ s.label }}</a>
+        </nav>
+      </div>
+    </div>
+
+    <p class="motto" reveal>Impossible is nothing</p>
+
+    <div class="bottom mono">
+      <span>© {{ year }} Djiby Thioub</span>
+      <a href="#home" (click)="toTop($event)">{{ 'footer.top' | t }} ↑</a>
     </div>
   </div>
-</section>
+
+  <div class="wordmark" aria-hidden="true">Djiby Thioub</div>
+</footer>

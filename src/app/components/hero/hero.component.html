@@ -1,41 +1,82 @@
-<section class="hero" id="top">
-  <div class="container hero-grid">
-    <div class="intro">
-      <p class="status fade" style="--d: 100ms"><span class="dot"></span>{{ 'hero.status' | t }}</p>
-
-      <h1 aria-label="Djiby Thioub">
-        <span class="line"><span class="word" style="--d: 200ms">Djiby</span></span>
-        <span class="line"><span class="word" style="--d: 320ms">Thioub</span></span>
+<section class="hero" id="home" [class.ready]="ready">
+  <div class="container grid">
+    <!-- Left: rotating role -->
+    <div class="left">
+      <h1 class="role" aria-live="polite">
+        <span class="role-word" *ngFor="let w of words; let i = index; trackBy: trackWord"
+              [style.--i]="i">{{ w }}</span>
       </h1>
-
-      <p class="role fade" style="--d: 550ms">{{ 'hero.title' | t }} <span class="muted">· {{ 'hero.location' | t }}</span></p>
-
-      <p class="lead fade" style="--d: 650ms">{{ 'hero.intro' | t }}</p>
-
-      <div class="cta fade" style="--d: 750ms">
-        <a href="#contact" class="btn primary" (click)="toContact($event)">
-          {{ 'hero.cta' | t }}
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-        </a>
-        <a [href]="profile.cv" download class="btn ghost">
-          {{ 'hero.cv' | t }}
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      <div class="actions">
+        <a href="#journey" class="pill" (click)="scrollTo('journey', $event)">{{ 'hero.about' | t }}</a>
+        <a href="#work" class="pill solid" (click)="scrollTo('work', $event)">
+          {{ 'hero.work' | t }}
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
       </div>
-
-      <ul class="socials fade" style="--d: 850ms">
-        <li *ngFor="let s of profile.socials">
-          <a [href]="s.url" target="_blank" rel="noopener" class="link">{{ s.label }}</a>
-        </li>
-      </ul>
     </div>
 
-    <div class="portrait">
-      <img src="assets/djisonn.png" alt="Portrait de Djiby Thioub" width="1024" height="1536" loading="eager">
+    <!-- Center: avatar -->
+    <div class="center">
+      <div class="avatar" [class.has-dark]="hasDark" #avatar (mousemove)="tilt($event)" (mouseleave)="resetTilt()">
+        <div class="figure">
+          <img src="assets/djisonn.png" alt="Illustration de Djiby Thioub" width="1024" height="1536" class="img-light">
+          <img *ngIf="hasDark" src="assets/avatar-dark.png" alt="" aria-hidden="true" width="1024" height="1536"
+               class="img-dark" (error)="hasDark = false">
+
+          <!-- Dark-mode hero suit: original cape, domino mask and "DT" emblem -->
+          <svg *ngIf="!hasDark" class="suit" viewBox="0 0 1024 1280" aria-hidden="true">
+            <defs>
+              <linearGradient id="cape" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2a2a2e"/>
+                <stop offset="1" stop-color="#0b0b0d"/>
+              </linearGradient>
+            </defs>
+
+            <g class="cape">
+              <g class="panel left">
+                <path fill="url(#cape)" stroke="#3a3a3f" stroke-width="3"
+                      d="M405 548 C330 560 200 600 110 670 C60 720 20 820 0 900 L-10 1280 L70 1280 C70 1100 85 950 130 820 C170 730 260 650 410 590 Z"/>
+              </g>
+              <g class="panel right">
+                <path fill="url(#cape)" stroke="#3a3a3f" stroke-width="3"
+                      d="M655 548 C730 560 860 600 950 670 C1000 720 1040 820 1060 900 L1070 1280 L990 1280 C990 1100 975 950 930 820 C890 730 800 650 650 590 Z"/>
+              </g>
+              <path class="chain" d="M415 578 Q530 612 645 578" fill="none" stroke="#bdbdbd" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="415" cy="578" r="15" fill="#d9d9d9" stroke="#0a0a0a" stroke-width="4"/>
+              <circle cx="645" cy="578" r="15" fill="#d9d9d9" stroke="#0a0a0a" stroke-width="4"/>
+            </g>
+
+            <g class="emblem">
+              <path d="M515 630 L572 648 L568 700 C562 730 542 748 515 762 C488 748 468 730 462 700 L458 648 Z"
+                    fill="#ececec" stroke="#0a0a0a" stroke-width="5"/>
+              <text x="515" y="716" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600"
+                    font-size="46" fill="#0a0a0a">DT</text>
+            </g>
+
+            <g class="mask">
+              <path fill="#0e0e10" fill-rule="evenodd" stroke="#2c2c30" stroke-width="3"
+                    d="M370 320 C380 290 440 285 505 305 C570 285 630 290 645 320 C650 345 630 372 595 372 C560 372 535 355 505 350 C475 355 450 372 415 372 C380 372 362 345 370 320 Z
+                       M398 333 a34 15 0 1 0 68 0 a34 15 0 1 0 -68 0 Z
+                       M544 333 a34 15 0 1 0 68 0 a34 15 0 1 0 -68 0 Z"/>
+              <path d="M392 302 C430 292 470 296 500 308" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: intro -->
+    <div class="right">
+      <p class="hi">{{ 'hero.hi' | t }}</p>
+      <p class="lead">{{ 'hero.lead' | t }}</p>
+      <p class="text">{{ 'hero.text' | t }}</p>
+      <p class="focus">{{ 'hero.focus' | t }}</p>
+      <p class="based mono"><span class="dot"></span>{{ 'hero.based' | t }}</p>
     </div>
   </div>
 
-  <a href="#about" class="scroll-cue" (click)="toAbout($event)" aria-label="Scroll">
-    <span></span>
-  </a>
+  <div class="scroll-hint mono" aria-hidden="true">
+    <span class="line"></span>
+    scroll
+  </div>
 </section>
