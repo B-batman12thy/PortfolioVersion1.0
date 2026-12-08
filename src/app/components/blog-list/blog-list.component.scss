@@ -41,7 +41,7 @@
   transition: color .3s ease, background-color .3s ease, border-color .3s ease;
 
   &:hover { color: var(--fg); border-color: var(--subtle); }
-  &.active { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+  &.active { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); font-weight: 600; }
 }
 
 /* ---------- Post rows ---------- */

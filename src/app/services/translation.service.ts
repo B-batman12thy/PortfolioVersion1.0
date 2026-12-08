@@ -24,7 +24,7 @@ export class TranslationService {
 
     // Hero
     'hero.hi': { fr: 'Salut, moi c’est Djiby', en: 'Hi, I’m Djiby' },
-    'hero.lead': { fr: 'Je conçois et construis des produits SaaS', en: 'I design and build SaaS products' },
+    'hero.lead': { fr: 'Je conçois et construis des **produits SaaS**', en: 'I design and build **SaaS products**' },
     'hero.text': {
       fr: 'Des plateformes web et mobiles fiables, de l’architecture backend jusqu’à la mise en production.',
       en: 'Reliable web and mobile platforms, from backend architecture all the way to production.'
@@ -39,8 +39,8 @@ export class TranslationService {
 
     // Statement
     'statement.text': {
-      fr: 'Je conçois des systèmes backend robustes et des produits web et mobiles qui tiennent en production — de l’architecture des données jusqu’à la livraison.',
-      en: 'I design robust backend systems and web and mobile products that hold up in production — from data architecture all the way to delivery.'
+      fr: 'Je conçois des **systèmes backend robustes** et des produits web et mobiles qui **tiennent en production** — de l’architecture des données jusqu’à la livraison.',
+      en: 'I design **robust backend systems** and web and mobile products that **hold up in production** — from data architecture all the way to delivery.'
     },
     'stat.years': { fr: 'Années d’expérience', en: 'Years of experience' },
     'stat.projects': { fr: 'Projets livrés', en: 'Projects shipped' },
@@ -66,8 +66,8 @@ export class TranslationService {
     // Contact
     'contact.title': { fr: 'Travaillons ensemble.', en: 'Let’s work together.' },
     'contact.text': {
-      fr: 'Un projet SaaS, une API à concevoir ou une équipe à renforcer ? Écrivez-moi, je réponds sous 24 h.',
-      en: 'A SaaS project, an API to design or a team to strengthen? Drop me a line, I reply within 24h.'
+      fr: 'Un projet SaaS, une API à concevoir ou une équipe à renforcer ? Écrivez-moi, je réponds **sous 24 h**.',
+      en: 'A SaaS project, an API to design or a team to strengthen? Drop me a line, I reply **within 24h**.'
     },
     'contact.phone': { fr: 'Téléphone', en: 'Phone' },
     'contact.location': { fr: 'Localisation', en: 'Location' },
@@ -78,8 +78,8 @@ export class TranslationService {
     'blog.title': { fr: 'Blog.', en: 'Blog.' },
     'blog.home.title': { fr: 'Articles.', en: 'Writing.' },
     'blog.intro': {
-      fr: 'Backend, architecture SaaS, paiements mobiles et AI engineering : je partage ce que j’apprends en construisant des produits en production.',
-      en: 'Backend, SaaS architecture, mobile payments and AI engineering: I share what I learn building products in production.'
+      fr: 'Backend, architecture SaaS, paiements mobiles et AI engineering : je partage ce que j’apprends en construisant des **produits en production**.',
+      en: 'Backend, SaaS architecture, mobile payments and AI engineering: I share what I learn building **products in production**.'
     },
     'blog.all': { fr: 'Tous les articles', en: 'All articles' },
     'blog.read': { fr: 'min de lecture', en: 'min read' },

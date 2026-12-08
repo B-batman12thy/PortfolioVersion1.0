@@ -1,6 +1,6 @@
 <section class="section" id="journey">
   <div class="container">
-    <h2 class="section-title" reveal>{{ 'journey.title' | t }}</h2>
+    <h2 class="section-title" reveal [innerHTML]="'journey.title' | t | rich:'dot'"></h2>
 
     <ol class="table">
       <li *ngFor="let e of experiences; let i = index" class="row" [class.open]="open === i"

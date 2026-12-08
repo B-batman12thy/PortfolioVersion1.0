@@ -75,6 +75,8 @@
   transition: color .5s ease, opacity .5s ease;
 
   &.lit { color: var(--fg); opacity: 1; }
+  &.bold { font-weight: 600; }
+  &.bold.lit { color: var(--accent); }
 }
 
 .stats {

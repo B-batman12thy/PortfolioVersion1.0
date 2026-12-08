@@ -1,6 +1,6 @@
 <section class="section" id="stack">
   <div class="container">
-    <h2 class="section-title" reveal>{{ 'stack.title' | t }}</h2>
+    <h2 class="section-title" reveal [innerHTML]="'stack.title' | t | rich:'dot'"></h2>
 
     <div class="grid">
       <div *ngFor="let g of skills; let i = index" class="card" reveal [revealDelay]="(i % 4) * 80"

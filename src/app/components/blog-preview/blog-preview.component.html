@@ -1,7 +1,7 @@
 <section class="section" id="blog">
   <div class="container">
     <div class="head" reveal>
-      <h2 class="section-title">{{ 'blog.home.title' | t }}</h2>
+      <h2 class="section-title" [innerHTML]="'blog.home.title' | t | rich:'dot'"></h2>
       <a routerLink="/blog" class="pill">
         {{ 'blog.all' | t }}
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>

@@ -17,6 +17,7 @@ import { BlogPreviewComponent } from './components/blog-preview/blog-preview.com
 import { CreatorComponent } from './components/creator/creator.component';
 import { TranslatePipe } from './shared/translate.pipe';
 import { LocalDatePipe } from './shared/date.pipe';
+import { RichPipe } from './shared/rich.pipe';
 import { RevealDirective } from './shared/reveal.directive';
 import { CountUpDirective } from './shared/count-up.directive';
 
@@ -37,6 +38,7 @@ import { CountUpDirective } from './shared/count-up.directive';
     CreatorComponent,
     TranslatePipe,
     LocalDatePipe,
+    RichPipe,
     RevealDirective,
     CountUpDirective
   ],

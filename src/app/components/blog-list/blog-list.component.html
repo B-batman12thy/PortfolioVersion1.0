@@ -2,8 +2,8 @@
   <div class="container">
     <header class="intro" reveal>
       <p class="mono">/blog</p>
-      <h1 class="page-title">{{ 'blog.title' | t }}</h1>
-      <p class="lead">{{ 'blog.intro' | t }}</p>
+      <h1 class="page-title" [innerHTML]="'blog.title' | t | rich:'dot'"></h1>
+      <p class="lead" [innerHTML]="'blog.intro' | t | rich"></p>
     </header>
 
     <div class="tagbar" reveal>

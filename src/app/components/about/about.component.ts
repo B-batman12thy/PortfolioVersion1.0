@@ -15,7 +15,7 @@ export class AboutComponent implements OnInit, OnDestroy {
   /** Logos duplicated so the marquee loops seamlessly. */
   readonly loop = [...PROJECTS, ...PROJECTS].map(p => ({ title: p.title, image: p.image }));
 
-  words: string[] = [];
+  words: { text: string; bold: boolean }[] = [];
   lit = 0;
   private sub?: Subscription;
 
@@ -23,7 +23,16 @@ export class AboutComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.sub = this.i18n.currentLanguage$.subscribe(() => {
-      this.words = this.i18n.translate('statement.text').split(' ');
+      // "**...**" marks the words highlighted in the accent colour
+      let bold = false;
+      this.words = this.i18n.translate('statement.text').split(' ').map(raw => {
+        const opens = raw.startsWith('**');
+        const closes = raw.endsWith('**') || /\*\*[^*]*$/.test(raw.slice(2));
+        if (opens) { bold = true; }
+        const word = { text: raw.replace(/\*\*/g, ''), bold };
+        if (closes) { bold = false; }
+        return word;
+      });
       this.onScroll();
     });
   }

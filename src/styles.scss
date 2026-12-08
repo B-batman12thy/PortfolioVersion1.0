@@ -10,6 +10,9 @@
   --glass: rgba(255, 255, 255, .6);
   --glass-line: rgba(0, 0, 0, .08);
   --star: 10, 10, 10;
+  --accent: #ff5c00;
+  --accent-ink: #0a0a0a;
+  --accent-glow: rgba(255, 92, 0, .45);
   --max: 1200px;
   --sans: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
@@ -29,6 +32,8 @@ html.dark {
   --glass: rgba(38, 38, 38, .55);
   --glass-line: rgba(255, 255, 255, .1);
   --star: 255, 255, 255;
+  --accent: #ff6a14;
+  --accent-glow: rgba(255, 106, 20, .5);
   color-scheme: dark;
 }
 
@@ -54,7 +59,7 @@ body.loading { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-::selection { background: var(--fg); color: var(--bg); }
+::selection { background: var(--accent); color: var(--accent-ink); }
 :focus-visible { outline: 1.5px solid var(--fg); outline-offset: 3px; border-radius: 6px; }
 
 /* ---------- Layout ---------- */
@@ -137,11 +142,29 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   &:active { transform: scale(.97); }
 
   &.solid {
-    background: var(--fg);
-    color: var(--bg);
-    border-color: var(--fg);
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+    font-weight: 600;
+    box-shadow: 0 10px 34px -12px var(--accent-glow);
+
+    &:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px -12px var(--accent-glow);
+    }
+
+    .dots-ico { background: var(--accent-ink); color: var(--accent); }
   }
 }
+
+/* ---------- Accent text ---------- */
+strong, .accent {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.accent-dot { color: var(--accent); }
 
 /* Dots icon used in solid CTA */
 .dots-ico {

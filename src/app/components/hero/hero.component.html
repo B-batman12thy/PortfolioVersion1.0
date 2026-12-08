@@ -68,7 +68,7 @@
     <!-- Right: intro -->
     <div class="right">
       <p class="hi">{{ 'hero.hi' | t }}</p>
-      <p class="lead">{{ 'hero.lead' | t }}</p>
+      <p class="lead" [innerHTML]="'hero.lead' | t | rich"></p>
       <p class="text">{{ 'hero.text' | t }}</p>
       <p class="focus">{{ 'hero.focus' | t }}</p>
       <p class="based mono"><span class="dot"></span>{{ 'hero.based' | t }}</p>

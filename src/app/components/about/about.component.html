@@ -16,8 +16,8 @@
 <section class="statement" #statement>
   <div class="container">
     <div class="frame inner">
-      <p class="big" [attr.aria-label]="'statement.text' | t">
-        <span *ngFor="let w of words; let i = index" class="w" [class.lit]="i < lit" aria-hidden="true">{{ w }} </span>
+      <p class="big" [attr.aria-label]="('statement.text' | t).split('**').join('')">
+        <span *ngFor="let w of words; let i = index" class="w" [class.lit]="i < lit" [class.bold]="w.bold" aria-hidden="true">{{ w.text }} </span>
       </p>
 
       <dl class="stats">
